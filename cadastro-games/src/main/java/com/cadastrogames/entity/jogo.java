@@ -10,7 +10,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
-public class jogo {
+public class Jogo {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -38,9 +38,9 @@ public class jogo {
     @NotBlank(message = "O status é obrigatório")
     private String status;
 
-    public jogo() {}
+    public Jogo() {}
 
-    public jogo(Long id, String nome, String plataforma, String genero, Integer anoLancamento, String produtora, Double nota, String status) {
+    public Jogo(Long id, String nome, String plataforma, String genero, Integer anoLancamento, String produtora, Double nota, String status) {
         this.id = id;
         this.nome = nome;
         this.plataforma = plataforma;
