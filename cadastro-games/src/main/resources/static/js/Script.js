@@ -1,13 +1,31 @@
 /**
- * Script de utilidades front-end do Catálogo de Games.
- * Executado ao carregar o DOM da página.
+ * Funções globais para abrir e fechar a janela Modal de Detalhes
  */
+function abrirModal(idModal) {
+    const modal = document.getElementById(idModal);
+    if (modal) {
+        modal.style.display = 'flex';
+    }
+}
+
+function fecharModal(idModal) {
+    const modal = document.getElementById(idModal);
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
+
+// Fechar o modal se o usuário clicar na área escura fora do conteúdo
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
-    // Adiciona feedback interativo aos botões de formulário
     const form = document.querySelector('form');
-    
     if (form) {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', () => {
             const submitBtn = form.querySelector('button[type="submit"]');
             if (submitBtn) {
                 submitBtn.disabled = true;

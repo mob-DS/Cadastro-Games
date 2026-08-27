@@ -38,9 +38,12 @@ public class Jogo {
     @NotBlank(message = "O status é obrigatório")
     private String status;
 
+    private String imagemUrl;
+
     public Jogo() {}
 
-    public Jogo(Long id, String nome, String plataforma, String genero, Integer anoLancamento, String produtora, Double nota, String status) {
+    // Construtor completo ajustado com imagemUrl
+    public Jogo(Long id, String nome, String plataforma, String genero, Integer anoLancamento, String produtora, Double nota, String status, String imagemUrl) {
         this.id = id;
         this.nome = nome;
         this.plataforma = plataforma;
@@ -49,7 +52,11 @@ public class Jogo {
         this.produtora = produtora;
         this.nota = nota;
         this.status = status;
+        this.imagemUrl = imagemUrl;
     }
+
+    public String getImagemUrl() { return imagemUrl; }
+    public void setImagemUrl(String imagemUrl) { this.imagemUrl = imagemUrl; }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

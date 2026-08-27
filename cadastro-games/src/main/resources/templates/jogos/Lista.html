@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo de Games - Lista de Jogos</title>
+    <title>DS Biblioteca</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
     <header>
-        <h1>🎮 Catálogo de Games</h1>
-        <p>Gerenciamento de Jogos do Sistema</p>
+        <h1>🎮 DS Biblioteca</h1>
+        <p>Sua coleção de jogos cadastrados</p>
     </header>
 
     <main class="container">
@@ -18,53 +18,65 @@
             <a th:href="@{/jogos/novo}" class="btn btn-primary">➕ Cadastrar Novo Jogo</a>
         </div>
 
-        <section class="table-section">
-            <h2>Jogos Cadastrados</h2>
-            
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nome</th>
-                        <th>Plataforma</th>
-                        <th>Gênero</th>
-                        <th>Ano</th>
-                        <th>Produtora</th>
-                        <th>Nota</th>
-                        <th>Status</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr th:each="jogo : ${jogos}">
-                        <td th:text="${jogo.id}">1</td>
-                        <td th:text="${jogo.nome}">Nome</td>
-                        <td th:text="${jogo.plataforma}">Plataforma</td>
-                        <td th:text="${jogo.genero}">Gênero</td>
-                        <td th:text="${jogo.anoLancamento}">2024</td>
-                        <td th:text="${jogo.produtora}">Produtora</td>
-                        <td th:text="${jogo.nota}">10.0</td>
-                        <td th:text="${jogo.status}">Status</td>
-                        
-                        <td class="action-buttons">
-                            <a th:href="@{/jogos/{id}/editar(id=${jogo.id})}" class="btn btn-warning">✏️ Editar</a>
-                            <a th:href="@{/jogos/{id}/excluir(id=${jogo.id})}" 
-                               class="btn btn-danger" 
-                               onclick="return confirm('Tem certeza que deseja excluir este jogo?');">🗑️ Excluir</a>
-                        </td>
-                    </tr>
+        <!-- Grid da Biblioteca (Apenas os Cards) -->
+        <div class="game-grid">
+            <div th:each="jogo : ${jogos}" class="game-card">
+                
+                <div class="card-cover" th:onclick="|abrirModal('modal-${jogo.id}')|">
+                    <img th:src="${jogo.imagemUrl != null and !#strings.isEmpty(jogo.imagemUrl)} ? ${jogo.imagemUrl} : 'https://via.placeholder.com/300x400?text=Sem+Capa'" th:alt="${jogo.nome}">
+                    <div class="card-overlay">
+                        <span>🔍 Ver Detalhes</span>
+                    </div>
+                </div>
+
+                <div class="card-info">
+                    <h3 th:text="${jogo.nome}">Nome do Jogo</h3>
+                    <p class="badge-platform" th:text="${jogo.plataforma}">Plataforma</p>
                     
-                    <tr th:if="${#lists.isEmpty(jogos)}">
-                        <td colspan="9" class="empty-message">Nenhum jogo cadastrado até o momento.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+                    <div class="card-actions-quick">
+                        <a th:href="@{/jogos/{id}/editar(id=${jogo.id})}" class="btn btn-warning">✏️ Editar</a>
+                        <a th:href="@{/jogos/{id}/excluir(id=${jogo.id})}" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja excluir este jogo?');">🗑️ Excluir</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Modais de Detalhes (Colocados FORA do game-grid) -->
+        <div th:each="jogo : ${jogos}">
+            <div th:id="|modal-${jogo.id}|" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn" th:onclick="|fecharModal('modal-${jogo.id}')|">&times;</span>
+                    <div class="modal-body">
+                        <img th:src="${jogo.imagemUrl != null and !#strings.isEmpty(jogo.imagemUrl)} ? ${jogo.imagemUrl} : 'https://via.placeholder.com/300x400?text=Sem+Capa'" class="modal-cover">
+                        <div class="modal-details">
+                            <h2 th:text="${jogo.nome}">Nome</h2>
+                            <p><strong>Plataforma:</strong> <span th:text="${jogo.plataforma}"></span></p>
+                            <p><strong>Gênero:</strong> <span th:text="${jogo.genero}"></span></p>
+                            <p><strong>Ano:</strong> <span th:text="${jogo.anoLancamento}"></span></p>
+                            <p><strong>Produtora:</strong> <span th:text="${jogo.produtora}"></span></p>
+                            <p><strong>Nota:</strong> ⭐ <span th:text="${jogo.nota}"></span>/10</p>
+                            <p><strong>Status:</strong> <span class="badge-status" th:text="${jogo.status}"></span></p>
+                            
+                            <div class="modal-actions">
+                                <a th:href="@{/jogos/{id}/editar(id=${jogo.id})}" class="btn btn-warning">✏️ Editar Jogo</a>
+                                <a th:href="@{/jogos/{id}/excluir(id=${jogo.id})}" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja excluir este jogo?');">🗑️ Excluir</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(jogos)}" class="empty-message">
+            <p>Nenhum jogo cadastrado na sua biblioteca.</p>
+        </div>
     </main>
 
     <footer>
         <p>Sistema desenvolvido com Spring Boot, Thymeleaf e MySQL.</p>
     </footer>
 
+    <script th:src="@{/js/script.js}"></script>
 </body>
 </html>
