@@ -1,0 +1,178 @@
+/* ==========================================================================
+   Configurações Globais e Variáveis de Cores
+   ========================================================================== */
+:root {
+    --primary-color: #4f46e5;      /* Roxo/Azul principal */
+    --primary-hover: #4338ca;      /* Cor para estado hover */
+    --bg-color: #f3f4f6;           /* Fundo da aplicação */
+    --card-bg: #ffffff;            /* Fundo de cards e tabelas */
+    --text-color: #1f2937;         /* Cor do texto principal */
+    --border-color: #e5e7eb;       /* Cor de bordas suaves */
+    --success-color: #16a34a;      /* Verde para botões de confirmação/salvar */
+    --warning-color: #ca8a04;      /* Amarelo para edição */
+    --danger-color: #dc2626;       /* Vermelho para exclusão */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   Cabeçalho e Rodapé
+   ========================================================================== */
+header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+}
+
+footer {
+    margin-top: auto;
+    background-color: #111827;
+    color: #9ca3af;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Layout Principal e Conteúdo
+   ========================================================================== */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 2rem auto;
+    flex: 1;
+}
+
+.actions {
+    margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   Tabela de Jogos
+   ========================================================================== */
+.table-section {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.table-section h2 {
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    color: var(--text-color);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: #f9fafb;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #f8fafc;
+}
+
+.empty-message {
+    text-align: center;
+    color: #6b7280;
+    padding: 2rem;
+}
+
+/* ==========================================================================
+   Formulários
+   ========================================================================== */
+.form-card {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* ==========================================================================
+   Botões Estilizados
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s;
+}
+
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+.btn-success { background-color: var(--success-color); color: white; }
+.btn-warning { background-color: var(--warning-color); color: white; }
+.btn-danger { background-color: var(--danger-color); color: white; }
+.btn-secondary { background-color: #6b7280; color: white; }
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}

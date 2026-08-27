@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Games - Lista de Jogos</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header>
+        <h1>🎮 Catálogo de Games</h1>
+        <p>Gerenciamento de Jogos do Sistema</p>
+    </header>
+
+    <main class="container">
+        <div class="actions">
+            <a th:href="@{/jogos/novo}" class="btn btn-primary">➕ Cadastrar Novo Jogo</a>
+        </div>
+
+        <section class="table-section">
+            <h2>Jogos Cadastrados</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Plataforma</th>
+                        <th>Gênero</th>
+                        <th>Ano</th>
+                        <th>Produtora</th>
+                        <th>Nota</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="jogo : ${jogos}">
+                        <td th:text="${jogo.id}">1</td>
+                        <td th:text="${jogo.nome}">Nome</td>
+                        <td th:text="${jogo.plataforma}">Plataforma</td>
+                        <td th:text="${jogo.genero}">Gênero</td>
+                        <td th:text="${jogo.anoLancamento}">2024</td>
+                        <td th:text="${jogo.produtora}">Produtora</td>
+                        <td th:text="${jogo.nota}">10.0</td>
+                        <td th:text="${jogo.status}">Status</td>
+                        
+                        <td class="action-buttons">
+                            <a th:href="@{/jogos/{id}/editar(id=${jogo.id})}" class="btn btn-warning">✏️ Editar</a>
+                            <a th:href="@{/jogos/{id}/excluir(id=${jogo.id})}" 
+                               class="btn btn-danger" 
+                               onclick="return confirm('Tem certeza que deseja excluir este jogo?');">🗑️ Excluir</a>
+                        </td>
+                    </tr>
+                    
+                    <tr th:if="${#lists.isEmpty(jogos)}">
+                        <td colspan="9" class="empty-message">Nenhum jogo cadastrado até o momento.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Sistema desenvolvido com Spring Boot, Thymeleaf e MySQL.</p>
+    </footer>
+
+</body>
+</html>
