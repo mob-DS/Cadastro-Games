@@ -13,6 +13,18 @@
     </header>
 
     <main class="container">
+
+        <!-- Campo de Busca Automática via RAWG API -->
+        <div class="actions api-search-container">
+            <label class="api-search-label">🔍 Preenchimento Automático (RAWG API):</label>
+            <div class="api-search-box">
+                <input type="text" id="apiSearchInput" placeholder="Digite o nome do jogo (ex: Elden Ring)..." class="api-search-input">
+                <button type="button" onclick="buscarJogoAPI()" class="btn btn-primary">Buscar na Web</button>
+            </div>
+            <!-- Container com resultados da busca -->
+            <div id="apiSearchResults" class="api-search-results"></div>
+        </div>
+
         <form th:action="@{/jogos}" th:object="${jogo}" method="post" class="form-card">
             
             <!-- Campo Oculto para ID -->
@@ -23,10 +35,22 @@
                 <input type="text" id="nome" th:field="*{nome}" required />
             </div>
 
-            <div class="form-group">
-                <label for="plataforma">Plataforma:*</label>
-                <input type="text" id="plataforma" th:field="*{plataforma}" required />
-            </div>
+            
+            <!-- Campo Plataforma com Sugestões e Edição Livre -->
+<div class="form-group">
+    <label for="plataforma">Plataforma:*</label>
+    <input type="text" id="plataforma" th:field="*{plataforma}" list="plataformas-list" placeholder="Digite ou selecione..." required />
+    <datalist id="plataformas-list">
+        <option value="PlayStation 5">
+        <option value="PlayStation 4">
+        <option value="Xbox Series X/S">
+        <option value="Xbox One">
+        <option value="Nintendo Switch">
+        <option value="PC">
+        <option value="Android">
+        <option value="iOS">
+    </datalist>
+</div>
 
             <div class="form-group">
                 <label for="genero">Gênero:*</label>
@@ -48,9 +72,16 @@
                 <input type="number" step="0.1" id="nota" th:field="*{nota}" min="0" max="10" />
             </div>
 
+            <!-- Status alterado para Dropdown -->
             <div class="form-group">
                 <label for="status">Status:*</label>
-                <input type="text" id="status" th:field="*{status}" placeholder="Ex: Não iniciado, Jogando, Zerado" required />
+                <select id="status" th:field="*{status}" required class="form-control">
+                    <option value="">Selecione o status...</option>
+                    <option value="Não iniciado">⚪ Não iniciado</option>
+                    <option value="Jogando">🟡 Jogando</option>
+                    <option value="Concluído">🟢 Concluído</option>
+                    <option value="Abandonado">🔴 Abandonado</option>
+                </select>
             </div>
 
             <div class="form-group">
@@ -69,5 +100,7 @@
         <p>Sistema desenvolvido com Spring Boot, Thymeleaf e MySQL.</p>
     </footer>
 
+    <!-- Script com a lógica do Modal e da API -->
+    <script th:src="@{/js/script.js}"></script>
 </body>
 </html>
